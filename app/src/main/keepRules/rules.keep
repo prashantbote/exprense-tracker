@@ -1,0 +1,19 @@
+# Add project specific R8 rules here.
+# AGP will combine all keep rule files in src/main/keepRules to pass to R8
+#
+# For more details, see
+#   https://d.android.com/r/tools/r8/keep-rules
+
+# If your project uses WebView with JS, uncomment the following
+# and specify the fully qualified class name to the JavaScript interface
+# class:
+#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
+#   public *;
+#}
+
+# SQLCipher's native code looks these classes up by name.
+-keep class net.zetetic.database.** { *; }
+
+# ML Kit creates these by reflection. Its own rule keeps the classes but not their constructors,
+# and without them reading a screenshot fails in release builds only.
+-keep class * implements com.google.firebase.components.ComponentRegistrar { <init>(); }

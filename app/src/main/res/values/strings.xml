@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Expense Tracker</string>
+    <string name="widget_description">What is safe to spend today</string>
+    <string name="listener_label">Expense Tracker payment alerts</string>
+</resources>
